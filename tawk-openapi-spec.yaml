@@ -1,0 +1,48 @@
+openapi: 3.0.0
+info:
+  title: IPTV4Cheap Support API
+  description: AI-powered customer support API for IPTV4Cheap using Claude
+  version: 1.0.0
+
+servers:
+  - url: https://YOUR_N8N_URL
+    description: n8n webhook server
+
+paths:
+  /webhook/tawk-claude:
+    post:
+      operationId: askSupport
+      summary: Ask a customer support question
+      description: Send a customer question and get an AI-powered response about IPTV4Cheap services, pricing, payment methods, and technical support.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - question
+              properties:
+                question:
+                  type: string
+                  description: The customer's question about IPTV4Cheap services
+                  example: "How much does a 1 year subscription cost?"
+      responses:
+        '200':
+          description: Successful response with AI-generated answer
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  answer:
+                    type: string
+                    description: The AI-generated response to the customer question
+                    example: "Our 1-year subscription is $49.99 for a single connection - that's our best value at just $4.16/month! Visit iptv4cheap.org to get started."
+
+components:
+  securitySchemes:
+    ApiKeyAuth:
+      type: apiKey
+      in: header
+      name: X-API-Key
